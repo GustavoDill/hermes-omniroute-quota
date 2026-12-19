@@ -1,0 +1,49 @@
+name: omniroute-quota
+label: OmniRoute Quota
+version: 0.2.0
+manifest_version: 2
+author: Gustavo Arend Dill and Claude Code
+kind: standalone
+license: MIT
+homepage: https://github.com/GustavoDill/hermes-omniroute-quota
+description: >
+  Upstream provider quota windows (Claude, Codex, Gemini, Copilot...) and per-key limits from an
+  OmniRoute router. Adds a Quota page + status chip to Desktop/Webapp, an omniroute_quota tool and
+  /omniroute-quota command for agents, and a per-turn warning when any window drops below the
+  threshold (default 10%).
+requires_hermes: ">=0.22"
+provides_tools:
+  - omniroute_quota
+provides_hooks:
+  - pre_llm_call
+config_schema:
+  base_url:
+    type: str
+    default: ""
+    label: OmniRoute URL
+    description: Router root, e.g. http://omniroute:20128 (a reverse-proxy prefix is kept). Blank = auto-detect from this instance's providers/model config, then common defaults.
+  key_env:
+    type: str
+    default: ""
+    label: Key variable
+    description: Name of the .env variable holding the OmniRoute key (not the key itself). Blank = auto (OMNIROUTE_API_KEY, then the key_env of any OmniRoute provider in config).
+  warn_percent:
+    type: int
+    default: 10
+    label: Warn below (%)
+    description: Agents warn when any quota window has this much or less remaining.
+  verify_tls:
+    type: bool
+    default: true
+    label: Verify TLS
+    description: Turn off only for a self-signed HTTPS reverse proxy in front of OmniRoute.
+  timeout_seconds:
+    type: int
+    default: 8
+    label: Request timeout (s)
+    description: Per-request timeout for OmniRoute calls.
+  auto_warn:
+    type: bool
+    default: true
+    label: Warn agents automatically
+    description: Inject a short warning into the agent's turn when a window is under the threshold.
